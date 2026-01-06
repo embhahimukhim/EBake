@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>E BAKE by Embhahi i Mukhim | Artisan Patisserie</title>
+    
+    <!-- Elegant Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Design Tokens --- */
+        :root {
+            --color-bg: #FDFBF8;       /* Warm Cream */
+            --color-white: #FFFFFF;
+            --color-text: #1A1A1A;      /* Soft Charcoal */
+            --color-accent: #8FA699;     /* Muted Sage Green */
+            --color-gold: #C5A059;       /* Champagne Gold */
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: 0.4s ease;
+        }
+
+        /* --- Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 100px; /* Offset for fixed header */
+        }
+        
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            color: var(--color-text);
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { width: 100%; display: block; object-fit: cover; }
+        ul { list-style: none; }
+
+        /* --- Utility --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+        .section-padding { padding: 100px 0; }
+        
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--color-white);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader-content {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        .loader-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-gold);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #eee;
+            border-top: 2px solid var(--color-accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        /* Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 30px 0;
+            transition: 0.5s ease;
+            background: transparent;
+            text-align: center;
+        }
+        header.scrolled {
+            background: rgba(253, 251, 248, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column; /* Stack Logo and Nav vertically */
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            gap: 10px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--color-text);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Desktop Navigation Links */
+        .desktop-nav {
+            display: flex;
+            gap: 30px;
+        }
+        .desktop-nav a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+        .desktop-nav a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- SIMPLE HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            background-color: var(--color-bg);
+            position: relative;
+        }
+
+        .hero-text {
+            max-width: 700px;
+            margin-bottom: 60px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--color-text);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Simple Clean Image Container */
+        .hero-img-wrapper {
+            max-width: 900px;
+            width: 100%;
+            padding: 25px;
+            background: var(--color-white);
+            border: 1px solid #eee;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            transform: rotate(-1deg);
+            transition: transform 0.5s ease;
+        }
+        .hero-img-wrapper:hover { transform: rotate(0deg); }
+        
+        .hero-img { 
+            display: block; 
+            width: 100%; 
+            height: auto; 
+        }
+
+        /* --- About Section --- */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-content h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .about-text { color: #555; font-size: 1.05rem; margin-bottom: 40px; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+            border: 1px solid #eee;
+            transition: border-color 0.3s;
+        }
+        .stat-box:hover { border-color: var(--color-gold); }
+        .stat-icon { color: var(--color-gold); font-size: 1.5rem; margin-bottom: 10px; }
+
+        /* --- Gallery Section --- */
+        .gallery-header { text-align: center; margin-bottom: 60px; }
+        .section-divider { width: 50px; height: 2px; background: var(--color-gold); margin: 20px auto; }
+
+        .gallery-grid {
+            display: grid;
+            /* 2 Columns on PC */
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .gallery-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-img { transform: scale(1.08); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .g-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--color-gold); letter-spacing: 1px; margin-bottom: 5px; transform: translateY(10px); transition: transform 0.4s ease 0.1s; }
+        .g-title { font-family: var(--font-heading); font-size: 1.5rem; color: white; font-style: italic; transform: translateY(10px); transition: transform 0.4s ease 0.2s; }
+        
+        .gallery-item:hover .g-cat, .gallery-item:hover .g-title { transform: translateY(0); }
+
+        /* --- Contact --- */
+        .contact-wrapper {
+            background: var(--color-white);
+            padding: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border-radius: 8px;
+        }
+        .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px; }
+        .contact-link-box { display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform 0.3s ease; }
+        .contact-link-box:hover { transform: translateY(-5px); }
+        .c-icon { font-size: 1.5rem; color: var(--color-accent); transition: color 0.3s ease; }
+        .contact-link-box:hover .c-icon { color: var(--color-gold); }
+        .c-text { font-family: var(--font-heading); font-size: 1.3rem; font-style: italic; }
+
+        /* --- Footer --- */
+        footer {
+            background: #F8F8F8;
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: auto;
+        }
+
+        /* --- Keyframes --- */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 20px; }
+            .nav-logo { font-size: 1.2rem; } 
+            .desktop-nav { display: none; } /* Hide nav links on mobile, keep it clean */
+            
+            .hero-title { font-size: 2.5rem; }
+            .hero-img-wrapper { width: 100%; padding: 10px; transform: none; }
+            
+            .about-layout { grid-template-columns: 1fr; gap: 50px; }
+            
+            /* Mobile: 1 Column */
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+            
+            .contact-wrapper { padding: 40px 20px; }
+            .contact-links { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">E BAKE</div>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="nav-container">
+            <!-- Centered Logo -->
+            <div class="nav-logo">E BAKE by Embhahi i Mukhim</div>
+            
+    
+        </div>
+    </header>
+
+    <!-- Simple Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-text reveal">
+                <div class="hero-subtitle">Est. 2021 • West Jaintia Hills</div>
+                <h1 class="hero-title">The Art of Sweet Creation</h1>
+                <p class="hero-desc">Where rustic traditions meet modern elegance. Handcrafted with patience, designed with passion.</p>
+            </div>
+            
+            <div class="hero-img-wrapper reveal">
+                <!-- Full Wedding Cake Image -->
+                <img src="https://z-cdn-media.chatglm.cn/files/762cfad6-e404-408d-9d5e-38677c508c08.jpeg?auth_key=1867686622-9202996ff43e46338397c6a86c7045c2-0-0333159d0f8041fdf6adfc33c9bf07cf" alt="Elegant Wedding Cake" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-content reveal">
+                    <h2>The Baker's <span style="font-style: italic; color: var(--color-accent);">Philosophy</span></h2>
+                    <p class="about-text">
+                        For six years, I have managed the delicate balance of home-based operations. From quiet hours of procurement to the rush of final delivery, my kitchen is a sanctuary of design and precision.
+                    </p>
+                    <p class="about-text" style="font-style: italic; color: var(--color-gold);">
+                        "A cake is not just food—it is a centerpiece of memory."
+                    </p>
+                </div>
+                <div class="stats-grid reveal">
+                    <div class="stat-box">
+                        <i class="fas fa-clock stat-icon"></i>
+                        <h4>6 Years Exp.</h4>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-birthday-cake stat-icon"></i>
+                        <h4>Custom Design</h4>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-heart stat-icon"></i>
+                        <h4>Made with Love</h4>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-leaf stat-icon"></i>
+                        <h4>Hygiene First</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-padding" id="gallery">
+        <div class="container">
+            <div class="gallery-header reveal">
+               
+                <h2 style="font-size: 2.5rem;">Curated Portfolio</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                
+                <!-- 1. Paw Patrol -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/4e0c5ae5-b353-491c-9e70-b7dabdfb5e32.jpeg?auth_key=1867686622-5551ef2493794874b36d300a5b786210-0-25c2a8b8ea908ed212d14d76a3fdd7c8" class="gallery-img" alt="Paw Patrol Themed Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Kids</span>
+                        <h3 class="g-title">Paw Patrol</h3>
+                    </div>
+                </div>
+
+                <!-- 2. Sombrasius & Pepong -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6eb6748a-cbf2-4ff8-895a-ef66482a198f.jpeg?auth_key=1867686622-59b150c122304fa6961ad57259a83348-0-62ad4e8d9556ecb0d30e464d17ad47ec" class="gallery-img" alt="Sombrasius & Pepong Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Custom</span>
+                        <h3 class="g-title">Custom Cake</h3>
+                    </div>
+                </div>
+
+                <!-- 3. Wedding Cake -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/762cfad6-e404-408d-9d5e-38677c508c08.jpeg?auth_key=1867686622-9202996ff43e46338397c6a86c7045c2-0-0333159d0f8041fdf6adfc33c9bf07cf" class="gallery-img" alt="Pearl & Roses Wedding Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Wedding</span>
+                        <h3 class="g-title">Pearl & Roses</h3>
+                    </div>
+                </div>
+
+                <!-- 4. Hot Air Balloon -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b126a1b9-ba9b-4799-9144-ca7d06e7595e.jpeg?auth_key=1867686622-9f4f17e76ba94db09513668c987bf7a4-0-35ea696ad921951e1e129d305faf16c1" class="gallery-img" alt="Hot Air Balloon Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Birthday</span>
+                        <h3 class="g-title">Hot Air Balloon</h3>
+                    </div>
+                </div>
+
+                <!-- 5. Minnie Mouse -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/91def99a-60d7-4f78-9a53-8f68b59c900e.jpeg?auth_key=1867686622-c5d9f72c99df40dfb278c6329fb819f6-0-25d1490d09fb8b302b02658067ab107e" class="gallery-img" alt="Minnie Mouse Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Kids</span>
+                        <h3 class="g-title">Minnie Mouse</h3>
+                    </div>
+                </div>
+
+                <!-- 6. FC Barcelona -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a81b7910-6ba6-41c7-aa9f-e5d54764ad92.jpeg?auth_key=1867686622-ae1b620e643d4995b04688e8ef660dee-0-6026f4cd852034dc36bc5278acd7a762" class="gallery-img" alt="FC Barcelona Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Sports</span>
+                        <h3 class="g-title">FC Barcelona</h3>
+                    </div>
+                </div>
+
+                <!-- 7. Spiderman -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/f2ee27f5-5c04-463d-a566-ef6c5b97df08.jpeg?auth_key=1867686622-198373b81c114fc1b37bc36e7a058424-0-3560fc82caaeb98d3b799c9ed7f8891a" class="gallery-img" alt="Spiderman Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Kids</span>
+                        <h3 class="g-title">Spiderman</h3>
+                    </div>
+                </div>
+
+                <!-- --- SWAPPED ITEMS START HERE --- -->
+
+                <!-- 8. (Previously 11) Cartoon Cake -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/d826fe85-2c0d-4e46-8649-9d5c09d0a488.jpeg?auth_key=1867691826-9c18cbceead34c91886ed1dcf6acc5c8-0-d0206e1b2fd7272837ba462f274b8858" class="gallery-img" alt="Cartoon Cake">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Cakes</span>
+                        <h3 class="g-title">Kids Menu</h3>
+                    </div>
+                </div>
+
+                <!-- 9. Coco Choco Balls -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/dc80212f-40a9-4f23-8b9e-77d001d970b4.jpeg?auth_key=1867691826-a0f24edec51d41e1aadb37eab12d1983-0-a6dfbf45961556f28beb18d22ec2a2f3" class="gallery-img" alt="Chocolate Balls">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Treats</span>
+                        <h3 class="g-title">Cream Burn</h3>
+                    </div>
+                </div>
+
+                <!-- 10. Gold Leaf Pops -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6f28c4b2-ada3-4630-9e7f-b788bdcf9d1c.jpeg?auth_key=1867691826-ff834d6900ea4b33a4fe9daad29c72cb-0-a38c2cc11375e57a0a48abc3ae062a23" class="gallery-img" alt="Chocolate Pops">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Desserts</span>
+                        <h3 class="g-title">Choco Balls</h3>
+                    </div>
+                </div>
+
+                <!-- 11. (Previously 8) Cupcakes -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/15317546-8915-4968-b1b2-20bd43e9260f.jpeg?auth_key=1867691826-c6f9047cb7fd420b9c5a624064d34059-0-c37b91021b89d337b47af033372db288" class="gallery-img" alt="Classic Cupcakes">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Pastries</span>
+                        <h3 class="g-title">Classic Cupcakes</h3>
+                    </div>
+                </div>
+
+                <!-- 12. Pizza -->
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/c998bbe6-f936-46ac-b0a0-2d5127f2f7be.jpeg?auth_key=1867691826-7cbca1a7747843e2a96ab250a05f7430-0-c22bd985408f75f37ca04ca810f94a34" class="gallery-img" alt="Savory Pizza">
+                    <div class="gallery-overlay">
+                        <span class="g-cat">Savory</span>
+                        <h3 class="g-title">Classic Pizza</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact" style="background: white;">
+        <div class="container">
+            <div class="contact-wrapper reveal">
+                <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Get in Touch</h2>
+                <div class="section-divider" style="margin: 20px auto 40px;"></div>
+                
+                <div class="contact-links">
+                    <!-- Phone: Redirects to Dialer -->
+                    <div class="contact-link-box">
+                        <i class="fas fa-phone c-icon"></i>
+                        <a href="tel:+916909601926" class="c-text">+91 6909601926</a>
+                    </div>
+                    <!-- Email: Redirects to Mail App -->
+                    <div class="contact-link-box">
+                        <i class="fas fa-envelope c-icon"></i>
+                        <a href="mailto:embhahi9@gmail.com" class="c-text">embhahi9@gmail.com</a>
+                    </div>
+                    <!-- WhatsApp: Redirects to WhatsApp -->
+                    <div class="contact-link-box">
+                        <i class="fab fa-whatsapp c-icon"></i>
+                        <a href="https://wa.me/916909601926" target="_blank" class="c-text">Chat Now</a>
+                    </div>
+                    <!-- Instagram: Redirects to Instagram -->
+                    <div class="contact-link-box">
+                        <i class="fab fa-instagram c-icon"></i>
+                        <a href="https://instagram.com/embhah_i_mukhim" target="_blank" class="c-text">@embhah_i_mukhim</a>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 40px; font-size: 0.9rem; color: #777;">
+                    Salini Colony, Mihmyntdu, West Jaintia Hills, Jowai. Meghalaya – 793150
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy;  E BAKE by Embhahi i Mukhim.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Preloader Logic ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
+            // Trigger reveal manually after load just in case
+            setTimeout(reveal, 300);
+        });
+
+        // --- Reveal on Scroll ---
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            if(window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        }
+    </script>
+</body>
+</html>
